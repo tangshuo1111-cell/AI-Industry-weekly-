@@ -39,7 +39,6 @@ py -3.12 -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 python -m playwright install chromium
-Copy-Item .env.example .env.local
 ```
 
 ### macOS / Linux
@@ -50,10 +49,14 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 python -m playwright install chromium
-cp .env.example .env.local
 ```
 
-`BESTBLOGS_API_KEY` 只用于可选实验工具，不是正式周报流程的前置条件。真实密钥只能保存在 `.env.local`，禁止提交到 Git。
+当前正式流程不需要 API Key。信息采集来自
+`config/sources.registry.json` 中维护的固定 RSS 和网页地址。
+
+早期版本曾试验 PrismFlowAgent、Cloudflare AI Insight Daily 和 BestBlogs
+OpenAPI，目前均已退出正式运行。迁移背景见
+[`docs/PLUGIN_MIGRATION.md`](docs/PLUGIN_MIGRATION.md)。
 
 ## Agent 必读顺序
 

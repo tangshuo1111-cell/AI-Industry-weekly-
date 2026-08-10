@@ -55,7 +55,6 @@
 |---|---|---|
 | PrismFlowAgent | `vendor/prismflow-agent/` | 否；当前为上游参考和工具级 Adapter 审计 |
 | Cloudflare AI Insight Daily | `vendor/cloudflare-ai-insight-daily-legacy/` | 否；旧项目保留追溯 |
-| BestBlogs | 外部 API，相关工具在 `tools/` | 否；当前不是正式必经阶段 |
+| BestBlogs | 历史外部 API 试验；相关工具已从交付仓库删除 | 否；当前正式流程不调用 |
 
 正式流水线使用本项目 `pipeline/collect/collect_all_sources.py` 完成 RSS 和网页采集。
-
