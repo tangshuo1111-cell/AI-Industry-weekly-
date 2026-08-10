@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis.analyze.v1",
+  "type": "object",
+  "required": [
+    "meta", "core_conclusions", "insights", "signals", "trends",
+    "business_analysis", "competitor_analysis", "actions"
+  ]
+}

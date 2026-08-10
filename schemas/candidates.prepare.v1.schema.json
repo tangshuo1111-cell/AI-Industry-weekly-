@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidates.prepare.v1",
+  "type": "object",
+  "required": ["meta", "items", "exclusions"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "stage",
+        "generated_at",
+        "prompt_version",
+        "input_file",
+        "input_sha256",
+        "window",
+        "thresholds",
+        "counts",
+        "immutable"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "source_name",
+          "source_url",
+          "published_at",
+          "content_type",
+          "source_summary_text",
+          "factual_restatement",
+          "score_parts",
+          "score_reasons",
+          "provisional_score",
+          "disposition",
+          "input_ids",
+          "evidence_ids",
+          "prompt_version",
+          "generated_at"
+        ],
+        "properties": {
+          "score_parts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "business_relevance",
+              "event_substance",
+              "subject_importance",
+              "freshness",
+              "potential_impact",
+              "source_quality"
+            ],
+            "properties": {
+              "business_relevance": {"type": "integer", "minimum": 0, "maximum": 35},
+              "event_substance": {"type": "integer", "minimum": 0, "maximum": 20},
+              "subject_importance": {"type": "integer", "minimum": 0, "maximum": 15},
+              "freshness": {"type": "integer", "minimum": 0, "maximum": 10},
+              "potential_impact": {"type": "integer", "minimum": 0, "maximum": 10},
+              "source_quality": {"type": "integer", "minimum": 0, "maximum": 10}
+            }
+          },
+          "provisional_score": {"type": "integer", "minimum": 0, "maximum": 100},
+          "disposition": {"enum": ["fetch_evidence", "observe"]}
+        }
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["input_ids", "reason"]
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "3.0",
+  "note": "唯一来源真源。type=official|media|analysis|community。access=rss|web|paywalled|stale|unwired。",
+  "policy": {
+    "official_share_soft_target": 0.2,
+    "secondary_share_soft_target": 0.8
+  },
+  "sources": [
+    {"name": "OpenAI News", "type": "official", "url": "https://openai.com/news", "feed_url": "https://openai.com/news/rss.xml", "access": "rss", "enabled": true, "weight": 1.0},
+    {"name": "OpenAI Engineering", "type": "official", "url": "https://openai.com/news?authors=engineering", "feed_url": "https://openai.com/news/rss.xml", "access": "rss", "enabled": true, "weight": 1.0, "note": "engineering 专栏页常403；用 News RSS 并在分析时按工程向筛选", "alt_urls": ["https://openai.com/engineering"]},
+    {"name": "Anthropic News", "type": "official", "url": "https://www.anthropic.com/news", "feed_url": null, "access": "web", "enabled": true, "weight": 1.0, "enrich_article_metadata": true, "published_date_regexes": ["class=\"body-3 agate\">\\s*([^<]+)"]},
+    {"name": "Anthropic Engineering", "type": "official", "url": "https://www.anthropic.com/engineering", "feed_url": null, "access": "web", "enabled": true, "weight": 1.0, "enrich_article_metadata": true, "published_date_regexes": ["class=\"body-3 agate\">\\s*([^<]+)"]},
+    {"name": "Google AI Blog", "type": "official", "url": "https://blog.google/technology/ai/", "feed_url": "https://blog.google/technology/ai/rss/", "access": "rss", "enabled": true, "weight": 1.0},
+    {"name": "DeepMind", "type": "official", "url": "https://deepmind.google/discover/blog/", "feed_url": null, "access": "web", "enabled": true, "weight": 1.0, "enrich_article_metadata": true},
+    {"name": "Microsoft AI", "type": "official", "url": "https://news.microsoft.com/source/topics/ai/", "feed_url": "https://news.microsoft.com/source/topics/ai/feed/", "access": "rss", "enabled": true, "weight": 1.0, "note": "已迁移到 Microsoft Source 的 AI 专题与官方 RSS"},
+    {"name": "GitHub Changelog", "type": "official", "url": "https://github.blog/changelog/", "feed_url": "https://github.blog/changelog/feed/", "access": "rss", "enabled": true, "weight": 1.0},
+    {"name": "Hugging Face", "type": "official", "url": "https://huggingface.co/blog", "feed_url": "https://huggingface.co/blog/feed.xml", "access": "rss", "enabled": true, "weight": 0.9},
+    {"name": "Android Developers", "type": "official", "url": "https://android-developers.googleblog.com/", "feed_url": "https://android-developers.googleblog.com/feeds/posts/default", "access": "rss", "enabled": true, "weight": 1.0},
+    {"name": "TechCrunch AI", "type": "media", "url": "https://techcrunch.com/category/artificial-intelligence/", "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/", "access": "rss", "enabled": true, "weight": 0.7},
+    {"name": "VentureBeat AI", "type": "media", "url": "https://venturebeat.com/ai/", "feed_url": "https://venturebeat.com/category/ai/feed/", "access": "rss", "enabled": true, "weight": 0.7},
+    {"name": "Ben's Bites", "type": "analysis", "url": "https://www.bensbites.com/", "feed_url": "https://www.bensbites.com/feed", "access": "rss", "enabled": true, "weight": 0.7},
+    {"name": "Latent.Space", "type": "analysis", "url": "https://www.latent.space/", "feed_url": "https://www.latent.space/feed", "access": "rss", "enabled": true, "weight": 0.85},
+    {"name": "Simon Willison", "type": "analysis", "url": "https://simonwillison.net/", "feed_url": "https://simonwillison.net/atom/everything/", "access": "rss", "enabled": true, "weight": 0.85},
+    {"name": "Every.to AI", "type": "analysis", "url": "https://every.to/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.75, "article_path_patterns": ["^/(chain-of-thought|context-window|source-code|vibe-check|working-overtime|on-every|thesis|learning-curve|also-true-for-humans|the-crazy-ones)/"], "enrich_article_metadata": true, "note": "公共主页巡检后只补文章页公开标题、摘要元数据和发布日期；个人全文 RSS 仅对付费订阅者开放"},
+    {"name": "Import AI", "type": "analysis", "url": "https://importai.substack.com/", "feed_url": "https://importai.substack.com/feed", "access": "rss", "enabled": true, "weight": 0.85},
+    {"name": "AI Breakfast", "type": "analysis", "url": "https://aibreakfast.beehiiv.com/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.7, "enrich_article_metadata": true, "note": "旧 RSS 已 404；网页巡检后只补公开标题与日期，命中高分后再补证"},
+    {"name": "Stratechery", "type": "analysis", "url": "https://stratechery.com/", "feed_url": "https://stratechery.com/feed/", "access": "rss", "enabled": true, "weight": 0.9},
+    {"name": "a16z AI", "type": "analysis", "url": "https://a16z.com/ai/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.85, "enrich_article_metadata": true},
+    {"name": "SemiAnalysis", "type": "analysis", "url": "https://newsletter.semianalysis.com/sitemap/2026", "feed_url": null, "access": "web", "enabled": true, "weight": 0.9, "allowed_host_suffixes": [".semianalysis.com"], "article_path_patterns": ["^/p/"], "required_article_path_patterns": ["^/p/"], "enrich_article_metadata": true, "note": "主站首页不再提供文章列表；改用官方 newsletter 年度索引"},
+    {"name": "Artificial Analysis", "type": "analysis", "url": "https://artificialanalysis.ai/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.9, "enrich_article_metadata": true},
+    {"name": "量子位", "type": "media", "url": "https://www.qbitai.com/", "feed_url": "https://www.qbitai.com/feed", "access": "rss", "enabled": true, "weight": 0.75},
+    {"name": "InfoQ", "type": "media", "url": "https://www.infoq.cn/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.75, "article_path_patterns": ["^/article/"], "enrich_article_metadata": true, "note": "AI 专题页对自动浏览器返回空页；公开首页巡检后只补文章页公开导语和发布日期，再按 AI 相关性筛选"},
+    {"name": "36氪 AI", "type": "media", "url": "https://36kr.com/", "feed_url": "https://36kr.com/feed-article", "access": "rss", "enabled": true, "weight": 0.65, "note": "使用 36氪官方 RSS 中心公布的文章 Feed"},
+    {"name": "AI科技评论", "type": "media", "url": "https://www.leiphone.com/category/ai", "feed_url": null, "access": "web", "enabled": true, "weight": 0.7, "enrich_article_metadata": true, "published_date_regexes": ["<td class=\"time\">\\s*([^<]+)"]},
+    {"name": "百度AI", "type": "official", "url": "https://ai.baidu.com/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.9, "enrich_article_metadata": true, "published_date_regexes": ["\"pubTime\":\"([^\"]+)\""]},
+    {"name": "华为昇腾", "type": "official", "url": "https://www.hiascend.com/activities/news", "feed_url": null, "access": "web", "enabled": true, "weight": 0.9, "sitemap_url": "https://www.hiascend.com/sitemap/sitemapdata1.xml", "sitemap_url_patterns": ["/activities/dynamic-news/"], "enrich_article_metadata": true, "published_date_regexes": ["发表于\\s*(20\\d{2}/\\d{1,2}/\\d{1,2})"], "note": "新闻列表由动态接口加载；使用官网公开 Sitemap 定位新闻页，只保存公开元数据"},
+    {"name": "智东西", "type": "media", "url": "https://zhidx.com/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.7, "enrich_article_metadata": true, "published_date_regexes": ["class=\"time\">\\s*([^<]+)"]},
+    {"name": "SegmentFault", "type": "community", "url": "https://segmentfault.com/", "feed_url": "https://segmentfault.com/feeds", "access": "rss", "enabled": true, "weight": 0.6},
+    {"name": "开源中国", "type": "community", "url": "https://www.oschina.net/", "feed_url": "https://www.oschina.net/news/rss", "access": "rss", "enabled": true, "weight": 0.6},
+    {"name": "人人都是产品经理（AI）", "type": "analysis", "url": "https://www.woshipm.com/", "feed_url": null, "access": "web", "enabled": true, "weight": 0.65, "required_article_path_patterns": ["^/ai/"], "enrich_article_metadata": true, "note": "只采 AI 专栏路径，排除运营、营销和通用产品文章"}
+  ]
+}

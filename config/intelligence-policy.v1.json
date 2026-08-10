@@ -1,0 +1,83 @@
+{
+  "version": "v1.1",
+  "business_directions": ["ai_agent", "cloud_phone", "consumer_ai"],
+  "competitors_registry": "config/competitors.registry.json",
+  "competitors": [
+    {
+      "name": "ChatGPT Agent",
+      "keywords": ["ChatGPT Agent", "ChatGPT Work", "OpenAI agent", "computer use", "Operator"]
+    },
+    {
+      "name": "OpenClaw",
+      "keywords": ["OpenClaw", "MClaw", "Open Claw"]
+    },
+    {
+      "name": "WorkBuddy",
+      "keywords": ["WorkBuddy", "Work Buddy"]
+    },
+    {
+      "name": "Manus",
+      "keywords": ["Manus", "Manus AI", "Manus agent"]
+    }
+  ],
+  "source_role_weights": {
+    "official": 12,
+    "media": 4,
+    "analysis": 7,
+    "community": 6
+  },
+  "business_relevance": {
+    "ai_agent": {
+      "weight": 8,
+      "terms": [
+        "ai agent", "agentic", "agent", "tool calling", "function calling", "mcp",
+        "computer use", "copilot", "智能体", "sandbox", "沙箱", "openclaw", "workbuddy",
+        "manus", "operator", "autonomous agent", "multi-agent", "agent security",
+        "code review", "coding agent", "deep agents", "runtime", "执行环境"
+      ]
+    },
+    "cloud_phone": {
+      "weight": 10,
+      "terms": [
+        "cloud phone", "cloud mobile", "android agent", "appfunctions", "app functions",
+        "on-device", "on device", "云手机", "端侧", "hybrid inference", "混合推理",
+        "jetpacker", "gemini nano", "device inference", "移动 agent", "系统级调用"
+      ]
+    },
+    "consumer_ai": {
+      "weight": 7,
+      "terms": [
+        "consumer", "assistant", "chatgpt", "presence", "c端", "创意智能体",
+        "chat agent", "voice agent", "personal ai", "消费级", "面向用户", "小程序 ai"
+      ]
+    }
+  },
+  "importance_dimensions": {
+    "ai_agent": 30,
+    "consumer_ai": 25,
+    "cloud_phone": 20,
+    "industry_heat": 15,
+    "source_authority": 10
+  },
+  "insight_thresholds": {
+    "recommend_min": 60,
+    "length_min": 100,
+    "length_max": 150
+  },
+  "hard_gates": [
+    "no_source_no_entry",
+    "no_fact_no_understanding",
+    "no_evidence_no_insight",
+    "no_cross_unrelated_events_in_insight",
+    "no_hardcoded_conclusions"
+  ],
+  "soft_metrics": ["candidate_count", "publisher_count", "secondary_share", "publisher_concentration"],
+  "noise_penalties": {
+    "weight": -8,
+    "terms": [
+      "sea lion", "orchestrion", "excel", "django", "mysql", "爬虫路线",
+      "资本支出", "capital expenditure", "路由器", "pandoc", "kiwi tcms", "ipfire"
+    ]
+  },
+  "banned_words": ["赋能", "重塑", "演进", "底座", "范式", "生态", "闭环", "标志着", "正在走向"]
+}

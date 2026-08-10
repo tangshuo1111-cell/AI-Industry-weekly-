@@ -1,0 +1,39 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# JavaScript dependencies/builds
+node_modules/
+dist/
+
+# Local runtime and generated reports
+runtime/runs/*
+!runtime/runs/.gitkeep
+runtime/history/*
+!runtime/history/.gitkeep
+runtime/dependencies/
+runtime/cache/
+runtime/tmp/
+output/official/*
+!output/official/.gitkeep
+output/experiments/*
+!output/experiments/.gitkeep
+
+# Local scratch and editor files
+tmp/
+out_test.txt
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

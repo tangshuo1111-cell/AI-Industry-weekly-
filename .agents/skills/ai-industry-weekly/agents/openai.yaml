@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 行业动态周报"
+  short_description: "按 Skill V1 规范生成中文 AI 行业情报周报与长图"
+  default_prompt: "Read AGENTS.md and use $ai-industry-weekly to generate this week's Chinese AI industry intelligence report and PNG. Follow workflow/weekly-report.md. Do not hardcode conclusions."

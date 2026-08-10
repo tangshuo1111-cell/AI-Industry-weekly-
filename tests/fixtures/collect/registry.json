@@ -1,0 +1,32 @@
+{
+  "schema_version": "fixture",
+  "sources": [
+    {
+      "name": "Fixture RSS",
+      "type": "official",
+      "url": "https://fixture.example/",
+      "feed_url": "fixture://tests/fixtures/collect/feed.xml",
+      "access": "rss",
+      "enabled": true,
+      "weight": 1.0
+    },
+    {
+      "name": "Fixture Web",
+      "type": "media",
+      "url": "fixture://tests/fixtures/collect/web.html",
+      "feed_url": null,
+      "access": "web",
+      "enabled": true,
+      "weight": 0.7
+    },
+    {
+      "name": "Fixture Disabled",
+      "type": "analysis",
+      "url": "https://disabled.example/",
+      "feed_url": null,
+      "access": "web",
+      "enabled": false,
+      "weight": 0.5
+    }
+  ]
+}

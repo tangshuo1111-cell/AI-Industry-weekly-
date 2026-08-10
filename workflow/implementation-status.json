@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "contract_version": "v1-final",
+  "entry": "ready",
+  "stages": {
+    "COLLECT": "ready_pending_manual_review",
+    "PREPARE": "ready_pending_manual_review",
+    "BUILD_EVENTS": "ready_pending_manual_review",
+    "ANALYZE": "ready_pending_manual_review",
+    "PUBLISH": "ready_pending_manual_review",
+    "VALIDATE": "blocked_phase_9"
+  },
+  "note": "The contract and entry are ready. Stage implementations are enabled only after their own acceptance gate passes."
+}

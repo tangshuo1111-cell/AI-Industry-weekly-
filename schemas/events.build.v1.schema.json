@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "events.build.v1",
+  "type": "object",
+  "required": ["meta", "evidence_catalog", "events", "excluded_candidates"],
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "title", "subject", "product", "action", "occurred_at",
+          "candidate_ids", "news_ids", "source_names", "merge_basis",
+          "facts", "content_limitations", "input_ids", "evidence_ids",
+          "prompt_version", "generated_at"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "raw-news.collect.v1",
+  "type": "object",
+  "required": ["meta", "items"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "stage",
+        "generated_at",
+        "source_registry",
+        "source_counts",
+        "item_count",
+        "content_type_counts",
+        "immutable"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "source_name",
+          "source_url",
+          "published_at",
+          "source_type",
+          "collection_method",
+          "content_type",
+          "content_origin",
+          "source_summary_raw",
+          "source_summary_text",
+          "full_text_raw",
+          "full_text_text",
+          "web_excerpt",
+          "content_type_basis",
+          "collected_at"
+        ],
+        "properties": {
+          "content_type": {
+            "enum": [
+              "rss_full_text",
+              "rss_summary",
+              "title_only",
+              "web_full_text",
+              "web_excerpt"
+            ]
+          },
+          "content_origin": {
+            "enum": [
+              "source_provided",
+              "page_extracted",
+              "agent_generated"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

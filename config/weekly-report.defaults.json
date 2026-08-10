@@ -1,0 +1,25 @@
+{
+  "schema_version": "3.0",
+  "prompt_version": "v1.2",
+  "window_days": 7,
+  "timezone": "Asia/Shanghai",
+  "business_directions": ["ai_agent", "cloud_phone", "consumer_ai"],
+  "competitors": ["ChatGPT Agent", "OpenClaw", "WorkBuddy", "Manus"],
+  "competitors_registry": "config/competitors.registry.json",
+  "collection": {
+    "pipeline": "pipeline/collect/collect_all_sources.py",
+    "source_registry": "config/sources.registry.json",
+    "include_disabled": false,
+    "max_items_per_source": 40
+  },
+  "history": {
+    "root": "runtime/history/weeks",
+    "trend_eligibility_from": "2026-W31",
+    "archive_script": "tools/archive_week_history.py"
+  },
+  "outputs": ["markdown", "html", "png", "sources"],
+  "notes": {
+    "soft_metrics_only": "候选条数与二手比例只记录不阻塞",
+    "trend_requires_history": true
+  }
+}
